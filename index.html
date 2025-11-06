@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>jQuery Assignment #7</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 20px; line-height: 1.6;}
+    h2 {margin-top: 30px; border-bottom: 2px solid #4CAF50; padding-bottom: 5px;}
+    .box {width: 100px; height: 100px; background: #2196F3; margin: 20px 0; position: relative;}
+    .panel {background: #f1f1f1; padding: 15px; display: none;}
+    .gallery img {width: 80px; margin: 5px; cursor: pointer; transition: .2s;}
+    .gallery img:hover {opacity: .7;}
+    .big {position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); max-width: 80%; z-index: 100; box-shadow: 0 0 20px rgba(0,0,0,.6);}
+    input, button {margin: 5px; padding: 8px;}
+    ul {padding-left: 20px;}
+    .ball {width: 50px; height: 50px; background: #FF5722; border-radius: 50%; position: absolute;}
+  </style>
+</head>
+<body>
+
+<h1>jQuery Assignment</h1>
+<div id="log"></div>
+
+<h2>Task 1 – Selectors & CSS</h2>
+<p id="p1">Original paragraph (ID)</p>
+<p class="demo">Original class paragraph</p>
+<p>Original tag paragraph</p>
+<button id="changeText">Change Text</button>
+<button id="changeStyle">Change Style</button>
+
+<h2>Task 2 – Hide / Show / Toggle</h2>
+<p id="para">This paragraph can be hidden/shown.</p>
+<button class="hideBtn">Hide</button>
+<button class="showBtn">Show</button>
+<button class="toggleBtn">Toggle</button>
+
+<h2>Task 3 – Fade In / Out / Toggle</h2>
+<img id="fadeImg" src="child.jpg" alt="Fade Image" style="display:none;" width="300" length="300">
+<button class="fadeInBtn">Fade In</button>
+<button class="fadeOutBtn">Fade Out</button>
+<button class="fadeToggleBtn">Fade Toggle</button>
+
+<h2>Task 4 – Slide Panel</h2>
+<button id="slideBtn">Toggle Panel</button>
+<div id="slidePanel" class="panel">
+  <p>This is a collapsible panel. Click the button again to hide it.</p>
+</div>
+
+<h2>Task 5 – Add & Remove Items</h2>
+<ul id="myList">
+  <li>Item 1</li>
+  <li>Item 2</li>
+</ul>
+<input type="text" id="newItem" placeholder="New item">
+<button id="addItem">Add Item</button>
+<button id="removeItem">Remove Last Item</button>
+
+<h2>Task 6 – Change src & href</h2>
+<img id="attrImg" src="luffy child.jpeg" alt="Attr Image" width="300" length="300">
+<button id="changeSrc">Change Image</button>
+
+<br><br>
+<a id="myLink" href="https://google.com">Google</a>
+<button id="changeHref">Change Link</button>
+
+<h2>Task 7 – Live Form Display</h2>
+<form id="liveForm">
+  Name: <input type="text" id="nameInput"><br>
+  Email: <input type="email" id="emailInput"><br>
+</form>
+<div id="liveOutput"></div>
+
+<h2>Task 8 – Animate Square</h2>
+<div id="animBox" class="box"></div>
+<button id="startAnim">Animate Size & Position</button>
+
+<h2>Task 9 – Step-by-Step Animation</h2>
+<div id="seqBox" class="box" style="background:#FF9800;"></div>
+<button id="seqStart">Start Sequence</button>
+
+<h2>Task 10 – One-Call Animation</h2>
+<div id="combBox" class="box" style="background:#9C27B0;"></div>
+<button id="combStart">Combined Animate</button>
+
+<h2>Task 11 – Image Gallery</h2>
+<div class="gallery">
+  <img src="luffy cosmo.jpeg" data-full="luffy cosmo.jpeg" alt="Luffy">
+  <img src="kuroko.png" data-full="kuroko.png" alt="Kuroko">
+  <img src="db.jpeg" data-full="db.jpeg" alt="DB">
+</div>
+<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.8); z-index:99;" onclick="this.style.display='none';$('#bigImg').remove();"></div>
+
+<script>
+$(document).ready(function() {
+
+  $("#changeText").click(function(){
+    $("#p1").text("Changed by ID!");
+    $(".demo").html("<em>Changed by class!</em>");
+    $("p").last().text("Changed by tag!");
+  });
+
+  $("#changeStyle").click(function(){
+    $("#p1").css({"color":"red","font-weight":"bold"});
+    $(".demo").css("background-color","#fff3e0");
+    $("p").css("font-style","italic");
+  });
+
+  $(".hideBtn").click(()=>$("#para").hide(400));
+  $(".showBtn").click(()=>$("#para").show(400));
+  $(".toggleBtn").click(()=>$("#para").toggle(400));
+
+  $(".fadeInBtn").click(()=>$("#fadeImg").fadeIn(800));
+  $(".fadeOutBtn").click(()=>$("#fadeImg").fadeOut(800));
+  $(".fadeToggleBtn").click(()=>$("#fadeImg").fadeToggle(800));
+
+  $("#slideBtn").click(()=>$("#slidePanel").slideToggle(600));
+ 
+  $("#addItem").click(function(){
+    let val = $("#newItem").val().trim();
+    if(val) {
+      $("#myList").append(`<li>${val}</li>`);
+      $("#newItem").val("");
+    }
+  });
+  $("#removeItem").click(()=>$("#myList li:last").remove());
+
+  let imgToggle = true;
+  $("#changeSrc").click(function(){
+    let newSrc = imgToggle ? "luffy cosmo.jpeg" : "luffy child.jpeg";
+    $("#attrImg").attr("src", newSrc);
+    imgToggle = !imgToggle;
+  });
+
+  let linkToggle = true;
+  $("#changeHref").click(function(){
+    let newHref = linkToggle ? "https://github.com" : "https://google.com";
+    let newText = linkToggle ? "GitHub" : "Google";
+    $("#myLink").attr("href", newHref).text(newText);
+    linkToggle = !linkToggle;
+  });
+
+  $("#nameInput, #emailInput").on("input", function(){
+    let name = $("#nameInput").val();
+    let email = $("#emailInput").val();
+    $("#liveOutput").html(`<strong>Name:</strong> ${name}<br><strong>Email:</strong> ${email}`);
+  });
+
+  $("#startAnim").click(function(){
+    $("#animBox").animate({
+      width: "200px",
+      height: "200px",
+      left: "300px",
+      top: "50px"
+    }, 1000);
+  });
+
+  $("#seqStart").click(function(){
+    let $box = $("#seqBox");
+    $box.animate({left: "300px"}, 800)
+        .animate({top: "150px"}, 800)
+        .animate({width: "50px", height: "50px"}, 800)
+        .animate({left: "0", top: "0", width: "100px", height: "100px"}, 800);
+  });
+
+  $("#combStart").click(function(){
+    $("#combBox").animate({
+      width: "150px",
+      height: "150px",
+      left: "200px",
+      opacity: 0.4
+    }, 1500);
+  });
+
+  $(".gallery img").click(function(){
+    let full = $(this).data("full");
+    $("#overlay").show();
+    $("body").append(`<img id="bigImg" class="big" src="${full}" onclick="void(0)">`);
+    $("#bigImg").hide().fadeIn(400);
+  });
+});
+</script>
+</body>
+</html>
